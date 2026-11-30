@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EducSex Villa Victoria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="alerta-vida text-center py-1">
+    ¿Necesitas ayuda? Línea de la Vida: <strong>800 911 2000</strong>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-educ">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo-cecytem.png" class="logo" alt="CECyTEM">
+        <span>EducSex Villa Victoria</span>
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="mitos.html">Mitos y realidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="test.html">Test</a></li>
+          <li class="nav-item"><a class="nav-link" href="chat.html">Chat</a></li>
+          <li class="nav-item"><a class="nav-link" href="centros.html">Centros de salud</a></li>
+          <li class="nav-item"><a class="nav-link" href="normativa.html">Normativa</a></li>
+          <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadísticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="apoyo.html">Pide apoyo</a></li>
+        </ul>
+        <div id="navSesion"></div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5 text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Informarte te protege</h1>
+      <p class="lead">Orientación y redes de apoyo sobre embarazo adolescente en Villa Victoria.</p>
+      <a href="mitos.html" class="btn btn-light btn-lg">Empezar</a>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4"><a href="mitos.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Mitos y realidades</h5><p class="mb-0">Descubre qué es cierto y qué no.</p></div></a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a href="test.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Test de conocimientos</h5><p class="mb-0">5 preguntas para evaluarte.</p></div></a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a href="chat.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Chat anónimo</h5><p class="mb-0">Pregunta sin dar tu nombre.</p></div></a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a href="centros.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Centros de salud</h5><p class="mb-0">Encuentra uno cerca de ti.</p></div></a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a href="normativa.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Normativa y derechos</h5><p class="mb-0">Tus derechos sexuales y reproductivos.</p></div></a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a href="apoyo.html" class="text-decoration-none text-dark">
+        <div class="card card-sec h-100 p-4"><h5>Pide apoyo</h5><p class="mb-0">Envía una solicitud, puede ser anónima.</p></div></a></div>
+    </div>
+  </main>
+
+  <footer class="text-center py-3">
+    CECyTEM · Proyecto Escolar Comunitario EducSex · Grupo 501
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>renderNav();</script>
+</body>
+</html>

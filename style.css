@@ -1,0 +1,9 @@
+:root { --verde: #1f7a4d; --verde-osc: #14532d; }
+body { background: #f4f8f5; }
+.navbar-educ { background: var(--verde-osc); }
+.logo { height: 44px; }
+.alerta-vida { background: #fff3cd; font-size: .9rem; }
+.hero { background: linear-gradient(135deg, var(--verde), var(--verde-osc)); color: #fff; }
+.card-sec { transition: transform .15s; border: 0; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.card-sec:hover { transform: translateY(-4px); }
+footer { background: var(--verde-osc); color: #fff; }
