@@ -8,7 +8,7 @@ function layout() {
   <nav class="navbar navbar-expand-lg navbar-dark navbar-educ">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-        <img src="img/logo-cecytem.png" class="logo" alt="CECyTEM"><span>EducSex Villa Victoria</span></a>
+        <img src="logo-cecytem.png" class="logo" alt="CECyTEM"><span>EducSex Villa Victoria</span></a>
       <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
