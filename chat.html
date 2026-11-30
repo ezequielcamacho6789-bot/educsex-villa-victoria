@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat | EducSex</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main class="container my-4" style="max-width:700px">
+  <h2 class="mb-1">Chat de orientación anónimo</h2>
+  <p class="text-muted">No guardamos tus mensajes ni pedimos tu nombre.</p>
+  <div class="card card-sec p-3">
+    <div id="msgs" style="height:360px;overflow-y:auto"></div>
+    <div id="chips" class="mt-2"></div>
+    <div class="input-group mt-2">
+      <input id="txt" class="form-control" placeholder="Escribe aquí... Ej: ¿Cómo se usa el condón?">
+      <button class="btn btn-success" onclick="enviar()">Enviar</button>
+    </div>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script>
+layout();
+let temas = [];
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const sugeridas = ["Condón", "Pastilla de emergencia", "Retraso", "ITS", "Métodos anticonceptivos", "Tengo miedo", "Mis derechos"];
+function burbuja(t, bot) {
+  const d = document.createElement("div");
+  d.className = "d-flex mb-2 " + (bot ? "" : "justify-content-end");
+  d.innerHTML = `<div class="p-2 rounded ${bot ? "bg-light border" : "bg-success text-white"}" style="max-width:80%">${esc(t)}</div>`;
+  const c = document.getElementById("msgs"); c.appendChild(d); c.scrollTop = c.scrollHeight;
+}
+async function init() {
+  const { data } = await db.from("tema_chat").select("*").order("id"); temas = data || [];
+  document.getElementById("chips").innerHTML = sugeridas.map(x =>
+    `<button class="btn btn-sm btn-outline-success me-1 mb-1" onclick="enviar('${x}')">${x}</button>`).join("");
+  burbuja("¡Hola! Soy el asistente de EducSex. Elige un tema abajo o escribe tu pregunta. Todo es anónimo.", true);
+}
+function buscar(texto) {
+  const n = norm(texto);
+  return temas.find(x => x.palabra_clave.split(",").some(k => {
+    k = norm(k.trim()); if (!k) return false;
+    return new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(n);
+  }));
+}
+function enviar(texto) {
+  const inp = document.getElementById("txt"), t = (texto || inp.value).trim();
+  if (!t) return; inp.value = ""; burbuja(t, false);
+  const m = buscar(t);
+  setTimeout(() => burbuja(m ? m.respuesta :
+    "No encontré ese tema. Prueba con: condón, pastilla de emergencia, retraso, ITS, métodos anticonceptivos, escuela, derechos o miedo. También puedes ir a Centros de salud o llamar a la Línea de la Vida: 800 911 2000.", true), 400);
+}
+document.addEventListener("keydown", e => { if (e.key === "Enter") enviar(); });
+init();
+</script></body></html>

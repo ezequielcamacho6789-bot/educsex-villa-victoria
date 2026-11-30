@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pide apoyo | EducSex</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main class="container my-4" style="max-width:600px">
+  <h2>Pide apoyo</h2>
+  <p class="text-muted">Tu solicitud puede ser anónima: el contacto es opcional.</p>
+  <div id="ok" class="alert alert-success d-none">¡Gracias! Tu solicitud fue enviada. Si es urgente, llama a la Línea de la Vida: 800 911 2000.</div>
+  <div id="err" class="alert alert-danger d-none"></div>
+  <div class="card card-sec p-4">
+    <label class="form-label">Tema</label>
+    <select id="tema" class="form-select mb-3">
+      <option>Embarazo o posible embarazo</option><option>Infecciones de transmisión sexual</option>
+      <option>Métodos anticonceptivos</option><option>Apoyo emocional o familiar</option><option>Otro</option>
+    </select>
+    <label class="form-label">Contacto (opcional)</label>
+    <input id="contacto" class="form-control mb-3" placeholder="Teléfono o correo, si quieres que te respondan">
+    <label class="form-label">Mensaje</label>
+    <textarea id="mensaje" rows="4" class="form-control mb-3"></textarea>
+    <button class="btn btn-success" onclick="enviar()">Enviar solicitud</button>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script>
+layout();
+async function enviar() {
+  const ok = document.getElementById("ok"), err = document.getElementById("err");
+  ok.classList.add("d-none"); err.classList.add("d-none");
+  const mensaje = document.getElementById("mensaje").value.trim();
+  if (!mensaje) { err.textContent = "Escribe un mensaje."; err.classList.remove("d-none"); return; }
+  const { error } = await db.from("solicitud_apoyo").insert({
+    tema: document.getElementById("tema").value,
+    contacto_opcional: document.getElementById("contacto").value.trim() || null,
+    mensaje
+  });
+  if (error) { err.textContent = "No se pudo enviar. Intenta de nuevo."; err.classList.remove("d-none"); return; }
+  ok.classList.remove("d-none");
+  document.getElementById("mensaje").value = ""; document.getElementById("contacto").value = "";
+}
+</script></body></html>
